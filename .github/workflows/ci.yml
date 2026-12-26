@@ -27,6 +27,7 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - name: Run the lab with 200,000 rows
+        shell: bash # Adds pipefail, so tee does not hide an error
         run: |
           python lab.py --rows 200000 --runs 20 --json ci-results.json | tee -a "$GITHUB_STEP_SUMMARY"
       - run: python check.py ci-results.json

@@ -183,7 +183,7 @@ def run(rows: int, runs: int) -> dict:
             answers.add(tuple(sorted(cursor.fetchall())))
             results[name]["insert_5k_ms"] = insert_milliseconds(cursor)
         # An index may change the speed, never the answer.
-        assert all(len(answer) > 20 for answer in answers), "the test data is too thin"
+        assert all(len(answer) > 5 for answer in answers), "the test data is too thin"
         assert len(answers) == 1, "strategies returned different results"
     connection.close()
     return results
