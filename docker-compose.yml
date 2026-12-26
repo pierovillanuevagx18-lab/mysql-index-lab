@@ -1,0 +1,7 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: lab # Local lab only
+      MYSQL_DATABASE: lab
+    ports: ["127.0.0.1:3306:3306"]

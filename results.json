@@ -1,0 +1,47 @@
+{
+  "no index": {
+    "median_ms": 158.57,
+    "p95_ms": 160.11,
+    "pages_read": 8031,
+    "index_used": "none",
+    "extra": "Using where; Using temporary",
+    "index_mb": 0.0,
+    "insert_5k_ms": 28.4
+  },
+  "three single-column indexes": {
+    "median_ms": 55.13,
+    "p95_ms": 62.15,
+    "pages_read": 31462,
+    "index_used": "idx_store,idx_status",
+    "extra": "Using intersect(idx_store,idx_status); Using where; Using temporary",
+    "index_mb": 54.6,
+    "insert_5k_ms": 113.8
+  },
+  "composite, range first": {
+    "median_ms": 10.49,
+    "p95_ms": 11.1,
+    "pages_read": 494,
+    "index_used": "idx_range_first",
+    "extra": "Using index condition; Using temporary",
+    "index_mb": 24.6,
+    "insert_5k_ms": 53.7
+  },
+  "composite, equality first": {
+    "median_ms": 0.95,
+    "p95_ms": 1.35,
+    "pages_read": 374,
+    "index_used": "idx_report",
+    "extra": "Using index condition; Using temporary",
+    "index_mb": 24.6,
+    "insert_5k_ms": 67.6
+  },
+  "composite, covering": {
+    "median_ms": 0.27,
+    "p95_ms": 0.29,
+    "pages_read": 10,
+    "index_used": "idx_report_cover",
+    "extra": "Using where; Using index; Using temporary",
+    "index_mb": 28.6,
+    "insert_5k_ms": 65.4
+  }
+}

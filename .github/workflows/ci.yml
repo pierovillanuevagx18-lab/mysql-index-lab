@@ -1,0 +1,32 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: lab
+          MYSQL_DATABASE: lab
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -plab" --health-interval 3s --health-retries 30
+    env:
+      MYSQL_PASSWORD: lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Run the lab with 200,000 rows
+        run: |
+          python lab.py --rows 200000 --runs 20 --json ci-results.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: python check.py ci-results.json
